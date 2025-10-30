@@ -29,3 +29,6 @@ Testing
 
 Logging
 - [Logging](E01_logging.md)
+
+
+For details on how to run / setup this system please check out the README of this repo.
