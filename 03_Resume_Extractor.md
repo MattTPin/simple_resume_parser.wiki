@@ -30,8 +30,34 @@
 - **Fallback Mechanism:**  
   Each field extraction tries all extractors in the specified order. Failures are logged per-field, and the next extractor is attempted automatically. If all fail, a default value from `ResumeData` is returned.
 
----
+## Return Value — `ResumeData`
 
+After all field extractors finish, the `ResumeExtractor` returns a single `ResumeData` object that contains the structured information extracted from the resume.
+
+### Description
+
+`ResumeData` is a simple data container that holds the standardized output for parsed resumes. It ensures that results from different extractor types (rule-based, ML, or LLM-driven) are stored consistently and can be easily serialized or passed downstream.
+
+### Attributes
+
+- **`name`** (`Optional[str]`):  
+  The candidate’s full name, if successfully extracted.
+
+- **`email`** (`Optional[str]`):  
+  The candidate’s primary email address found in the document.
+
+- **`skills`** (`List[str]`):  
+  A list of detected skills, typically extracted from skill sections, bullet points, or experience text.
+
+### Example
+
+```python
+resume_data = ResumeExtractor(document_chunk_list=chunks).extract()
+
+print(resume_data.name)    # "Jane Doe"
+print(resume_data.email)   # "jane.doe@email.com"
+print(resume_data.skills)  # ["Python", "Data Analysis", "Machine Learning"]
+```
 
 ## Extraction Workflow
 
